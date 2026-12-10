@@ -101,11 +101,12 @@ bindkey -v  # Vim mode: ESC can do navigation & `i`, `o`, `a` + SHIFT all work a
 
 #------------------------------------#
 
-#---- GLIBC DEBUGINFO LINK FOR VALGRIND ----#
+#------------------ EXPORTS -----------------#
 
 export DEBUGINFOD_URLS="https://debuginfod.archlinux.org https://debuginfod.elfutils.org"
+export PATH="$HOME/.cargo/bin:$PATH:$(go env GOPATH)/bin"
 
-#-------------------------------------------#
+#--------------------------------------------#
 
 
 #--------------- ZSH_PLUGINGS/IMPORTS ---------------#
