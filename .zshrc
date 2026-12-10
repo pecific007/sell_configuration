@@ -40,7 +40,7 @@
     alias pyserv='python -m http.server'
     alias tmux='tmux -u'
     alias dush='du -sh'
-    alias imgv='~/Projects/c-lang/imgv/imgv'
+    alias love='~/Projects/cs50/cs502d/love-11.5-x86_64.AppImage'
 
 #------------------------------------#
 
@@ -74,7 +74,7 @@ COLOR_RESET='%f'
 if [[ $EUID -eq 0 ]]; then
     PROMPT="${COLOR_CYAN}"' %2~'"${COLOR_RED}"' [root]'"${COLOR_RESET}"$'\n# '
 else
-    PROMPT="${COLOR_CYAN}"' %2~'"${COLOR_RED}"'${vcs_info_msg_0_}'"${COLOR_RESET}"$'\n> '
+    PROMPT="${COLOR_CYAN}"' %2~'"${COLOR_RED}"'${vcs_info_msg_0_}'"${COLOR_RESET}"$'\n› '
 fi
 # PROMPT=$'┌─'"${COLOR_RED}"'@%m:'"${COLOR_CYAN}"'[ %1~ ]'"${COLOR_RED}"'${vcs_info_msg_0_}'"${COLOR_RESET}"$':\n└$ ' # Old prompt
 
@@ -101,18 +101,20 @@ bindkey -v  # Vim mode: ESC can do navigation & `i`, `o`, `a` + SHIFT all work a
 
 #------------------------------------#
 
+#---- GLIBC DEBUGINFO LINK FOR VALGRIND ----#
 
-#--------------- GO-PATH ---------------#
+export DEBUGINFOD_URLS="https://debuginfod.archlinux.org https://debuginfod.elfutils.org"
 
-export PATH="$PATH:$(go env GOPATH)/bin"
+#-------------------------------------------#
 
-#---------------------------------------#
 
-#--------------- ZSH_PLUGINGS ---------------#
+#--------------- ZSH_PLUGINGS/IMPORTS ---------------#
 
 source $DOTFILES/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
-#-------------------------------------------#
+source $ZDOTDIR/.macAddrs
+
+#----------------------------------------------------#
 
 
 # This will prevent the error message when SU-ing
